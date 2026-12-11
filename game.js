@@ -11,11 +11,10 @@ document.addEventListener('keydown', e => {
   }
   document.body.classList.remove('touch-active');
 }, { passive: false });
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.35));
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+renderer.setPixelRatio(1);
 renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = false;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.18;
@@ -115,7 +114,6 @@ scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffc29b, 2.7);
 sun.position.set(190, 82, -105);
 sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024);
 sun.shadow.camera.left = -120;
 sun.shadow.camera.right = 120;
 sun.shadow.camera.top = 120;
@@ -5828,8 +5826,13 @@ function drawMini() {
 }
 
 let mapRefreshTimer = 0;
-function animate() {
-  const dt = Math.min(clock.getDelta(), 0.033);
+const targetFrameDuration = 1000 / 30;
+let lastFrameTime = 0;
+function animate(timestamp = performance.now()) {
+  requestAnimationFrame(animate);
+  if (timestamp - lastFrameTime < targetFrameDuration) return;
+  lastFrameTime = timestamp;
+  const dt = Math.min(clock.getDelta(), 0.05);
   mapRefreshTimer += dt;
   update(dt);
   updateActionPrompt();
@@ -5857,8 +5860,7 @@ function animate() {
     if (mapOpen) drawCityMap(fullMapContext, fullMapCanvas.width, fullMapCanvas.height, true);
   }
   renderer.render(scene, camera);
-  requestAnimationFrame(animate);
 }
 
 updateStatus();
-animate();
+requestAnimationFrame(animate);
