@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow+Condensed:wght@600;800&display=swap');
+
+:root { --pink:#ff3eb5; --cyan:#32e7ff; --ink:#09051b; }
+* { box-sizing:border-box; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#09051b; font-family:"Barlow Condensed",sans-serif; color:white; }
+#game { width:100%; height:100%; display:block; touch-action:none; }
+#hud { position:absolute; inset:0; pointer-events:none; }
+#brand { position:absolute; left:28px; top:18px; font-family:"Black Ops One",sans-serif; font-size:31px; line-height:.8; transform:rotate(-2deg); text-shadow:3px 3px 0 #7d1d79; }
+#brand span { color:#ff7acd; } #brand b { color:#69e8ff; } #brand small { display:block; font-size:16px; text-align:right; color:#ffd46a; margin-top:7px; }
+#mission { position:absolute; left:28px; top:105px; min-width:230px; border-left:3px solid var(--pink); background:linear-gradient(90deg,rgba(10,6,31,.88),rgba(10,6,31,.15)); padding:9px 18px 10px 12px; }
+.eyebrow { color:#ff71c4; font-size:12px; letter-spacing:2px; } #missionTitle { font-size:21px; font-weight:800; } #missionText { color:#cbd4e8; font-size:15px; }
+#stats { position:absolute; right:28px; top:22px; display:flex; gap:18px; text-align:right; text-shadow:2px 2px 3px #000; }
+#stats b { display:block; font-size:25px; } #stats small { display:block; color:#aaaeca; font-size:10px; letter-spacing:2px; }
+#wanted { color:#ff5d85; letter-spacing:3px; }
+#status { position:absolute; left:28px; bottom:36px; width:220px; display:grid; grid-template-columns:1fr 1fr 48px; gap:12px; align-items:end; filter:drop-shadow(2px 2px 3px #000); }
+#status>div { min-width:0; } .statusLabel { display:block; color:#adb7c8; font-size:10px; letter-spacing:2px; }
+#vehicleCondition { display:none; position:absolute; left:28px; bottom:86px; width:180px; filter:drop-shadow(2px 2px 3px #000); }
+#vehicleCondition .bar i { background:linear-gradient(90deg,#ff4b3e,#f2c45b); }
+#vehicleHealthValue { display:block; margin-top:3px; font-size:12px; }
+.bar { height:7px; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.5); margin-top:5px; }
+.bar i { display:block; height:100%; width:100%; background:linear-gradient(90deg,#ff477e,#67e29e); transition:.25s; }
+#weaponName { display:block; font-size:16px; margin-top:4px; } #ammo { font-size:24px; } #status small { display:block;color:#adb7c8;font-size:9px;letter-spacing:2px; }
+#minimap { position:absolute; right:24px; bottom:24px; width:220px; height:220px; border-radius:12px; border:2px solid rgba(255,255,255,.75); background:rgba(8,10,30,.75); box-shadow:0 0 24px rgba(0,0,0,.58); }
+#mapToggle { position:absolute; right:28px; top:128px; z-index:4; border:1px solid rgba(255,255,255,.55); background:rgba(10,15,24,.72); color:#fff; padding:7px 12px; font:800 12px "Barlow Condensed",sans-serif; letter-spacing:1.6px; cursor:pointer; pointer-events:auto; }
+#inventoryToggle { position:absolute; right:28px; top:170px; z-index:4; border:1px solid rgba(255,255,255,.55); background:rgba(10,15,24,.72); color:#fff; padding:7px 12px; font:800 12px "Barlow Condensed",sans-serif; letter-spacing:1.6px; cursor:pointer; pointer-events:auto; }
+#mapScreen { display:none; position:fixed; inset:0; z-index:8; background:rgba(5,9,16,.96); }
+#mapScreen.open { display:block; }
+#fullMap { position:absolute; inset:0; width:100%; height:100%; }
+.mapScreenHeader { position:absolute; left:16px; top:14px; z-index:1; display:grid; gap:4px; color:#e7edf4; font-size:16px; letter-spacing:2px; text-shadow:0 2px 6px #000; pointer-events:none; }
+.mapScreenHeader span { font-size:12px; }
+#touchControls { display:none; }
+body.touch-active #touchControls { display:block; }
+.touchPad, .touchActions { position:absolute; bottom:max(22px,env(safe-area-inset-bottom)); display:grid; gap:8px; pointer-events:auto; }
+.touchPad { left:18px; width:150px; height:150px; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); }
+.touchPad button, .touchActions button { border:1px solid rgba(255,255,255,.52); border-radius:12px; background:rgba(8,14,25,.66); color:#fff; font:800 18px "Barlow Condensed",sans-serif; touch-action:none; user-select:none; -webkit-user-select:none; }
+.touchPad button[data-key="w"] { grid-column:2; grid-row:1; }
+.touchPad button[data-key="a"] { grid-column:1; grid-row:2; }
+.touchPad button[data-key="s"] { grid-column:2; grid-row:2; }
+.touchPad button[data-key="d"] { grid-column:3; grid-row:2; }
+.touchActions { right:16px; grid-template-columns:repeat(3,60px); grid-template-rows:repeat(2,54px); }
+.touchActions button { font-size:14px; letter-spacing:1px; }
+.touchPad button:active, .touchActions button:active { background:rgba(255,62,181,.8); }
+#fullscreen { position:absolute; right:28px; top:86px; z-index:3; border:1px solid rgba(255,255,255,.55); background:rgba(10,15,24,.72); color:#fff; padding:7px 12px; font:800 12px "Barlow Condensed",sans-serif; letter-spacing:1.6px; cursor:pointer; pointer-events:auto; }
+#fullscreen:hover { background:rgba(255,62,181,.8); }
+#mapLabel { position:absolute; right:33px; bottom:250px; color:#d5e6f4; font-size:11px; letter-spacing:2px; text-shadow:1px 2px 3px #000; pointer-events:none; }
+#speedometer { display:none; position:absolute; right:72px; bottom:228px; text-align:center; text-shadow:2px 2px 4px #000; }
+#speedometer span { display:block; font-size:34px; font-weight:800; } #speedometer small { color:#9fd8e6; }
+#crosshair { display:none; position:absolute; left:50%; top:50%; width:var(--spread-size,8px); height:var(--spread-size,8px); transform:translate(-50%,-50%); border:1px solid rgba(255,255,255,.9); border-radius:50%; box-shadow:0 0 4px #000; transition:width .12s,height .12s,border-color .12s; pointer-events:none; }
+#crosshair.show { display:block; }
+#crosshair.aiming { border-color:#70ffe0; box-shadow:0 0 7px rgba(80,255,220,.85); }
+#actionPrompt { position:absolute; left:50%; bottom:62px; transform:translateX(-50%); padding:7px 12px; color:#fff; background:rgba(8,12,20,.78); border-left:2px solid var(--cyan); font-size:14px; letter-spacing:1px; opacity:0; transition:opacity .15s; pointer-events:none; text-shadow:1px 1px 2px #000; }
+#actionPrompt.show { opacity:1; }
+#damageFlash { position:absolute; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse at center,transparent 45%,rgba(190,18,40,.55) 100%); transition:opacity .12s; }
+#gunShopPanel { display:none; position:fixed; inset:0; z-index:12; align-items:center; justify-content:center; padding:18px; background:rgba(4,8,15,.78); }
+#gunShopPanel.open { display:flex; }
+#inventoryPanel { display:none; position:fixed; inset:0; z-index:12; align-items:center; justify-content:center; padding:18px; background:rgba(4,8,15,.78); }
+#inventoryPanel.open { display:flex; }
+.gunShopCard { width:min(520px,100%); max-height:min(86vh,760px); overflow:auto; padding:22px; border:1px solid rgba(255,255,255,.55); background:linear-gradient(145deg,rgba(18,30,38,.98),rgba(8,12,25,.98)); box-shadow:0 20px 70px rgba(0,0,0,.65); }
+.inventoryCard { width:min(520px,100%); max-height:min(86vh,760px); overflow:auto; padding:22px; border:1px solid rgba(255,255,255,.55); background:linear-gradient(145deg,rgba(18,30,38,.98),rgba(8,12,25,.98)); box-shadow:0 20px 70px rgba(0,0,0,.65); }
+.gunShopHeader { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.gunShopHeader h2 { margin:2px 0 0; font-size:30px; }
+.gunShopHeader button, .gunOption button { border:1px solid rgba(255,255,255,.55); background:rgba(10,15,24,.82); color:#fff; padding:9px 14px; font:800 13px "Barlow Condensed",sans-serif; letter-spacing:1.5px; cursor:pointer; }
+.gunShopHint { margin:10px 0 16px; color:#cbd4e8; font-size:14px; }
+#gunList { display:grid; gap:9px; }
+.gunOption { display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px; padding:12px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.045); }
+.gunOption h3 { margin:0; font-size:19px; }
+.gunOption p { margin:3px 0 0; color:#bac5d5; font-size:13px; }
+.gunOption button { min-width:106px; }
+.gunOption button:disabled { color:#82e8d1; cursor:default; }
+.gunShopCash { display:flex; justify-content:space-between; margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,.18); color:#cbd4e8; font-size:12px; letter-spacing:2px; }
+.gunShopCash b { color:#ffd46a; font-size:17px; }
+#controls { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); color:#d2d8e8; font-size:13px; letter-spacing:1px; text-shadow:2px 2px 3px #000; white-space:nowrap; }
+#controls b { color:#fff; }
+#start { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(circle,rgba(15,7,52,.2),rgba(5,3,20,.88)); transition:.35s; }
+#start.hidden { opacity:0; pointer-events:none; }
+.title { font-family:"Black Ops One",sans-serif; font-size:72px; letter-spacing:-4px; transform:rotate(-3deg); text-shadow:5px 5px 0 #6d1f83, -2px -2px 0 #37cfea; }
+.title span { color:#ff78c9; } .title b { display:inline-block; color:#ffd35f; font-size:28px; transform:rotate(8deg); }
+#start p { margin:8px 0 28px; text-transform:uppercase; letter-spacing:8px; color:#bccbe2; }
+#start button { width:220px; height:56px; border:2px solid #fff; background:linear-gradient(135deg,#ff3eb5,#805cff); color:white; font-family:"Barlow Condensed"; font-size:19px; font-weight:800; letter-spacing:3px; cursor:pointer; box-shadow:8px 8px 0 rgba(0,0,0,.45); }
+#start button:hover { transform:translate(-2px,-2px); box-shadow:10px 10px 0 rgba(0,0,0,.45); }
+#toast { position:absolute; left:50%; bottom:100px; transform:translateX(-50%) translateY(20px); padding:10px 20px; border:1px solid rgba(255,255,255,.2); background:rgba(9,6,28,.9); opacity:0; transition:.25s; letter-spacing:2px; }
+#toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+@media(max-width:700px){ #brand{transform:scale(.75);transform-origin:left top} #mission{top:88px} #minimap{width:150px;height:150px;right:14px;bottom:14px;border-radius:9px} .title{font-size:46px} #controls{display:none} #status{left:16px;bottom:36px;transform:scale(.85);transform-origin:left bottom} body.touch-active #status{bottom:190px} #mapLabel{right:18px;bottom:170px} #mapToggle{top:132px;right:18px} #inventoryToggle{top:174px;right:18px} .mapScreenHeader{font-size:14px} .mapScreenHeader span{font-size:10px} .gunShopCard,.inventoryCard{padding:16px} .gunShopHeader h2{font-size:25px} .gunOption{padding:10px} .gunOption button{min-width:88px;padding:8px} .touchActions{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,48px)} }

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vicewave '26</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div id="brand"><span>VICE</span><b>WAVE</b><small>'26</small></div>
+    <div id="mission">
+      <div class="eyebrow">CURRENT JOB</div>
+      <div id="missionTitle">Harbor Relay</div>
+      <div id="missionText">Meet the courier at the docks</div>
+    </div>
+    <div id="stats">
+      <div><b id="cash">$2,450</b><small>CASH</small></div>
+      <div><b id="wanted">☆☆☆☆☆</b><small>HEAT</small></div>
+    </div>
+    <div id="status">
+      <div><span class="statusLabel">HEALTH</span><div class="bar"><i id="healthBar"></i></div></div>
+      <div><span class="statusLabel">WEAPON</span><b id="weaponName">FISTS</b></div>
+      <div><b id="ammo">--</b><small>AMMO</small></div>
+    </div>
+    <div id="vehicleCondition">
+      <span class="statusLabel">VEHICLE CONDITION</span>
+      <div class="bar"><i id="vehicleHealthBar"></i></div>
+      <b id="vehicleHealthValue">100%</b>
+    </div>
+  </div>
+
+  <button id="fullscreen" type="button" aria-label="Toggle fullscreen">FULLSCREEN</button>
+  <button id="inventoryToggle" type="button" aria-label="Open weapon inventory">INVENTORY</button>
+  <canvas id="minimap" width="190" height="190"></canvas>
+  <div id="mapLabel">CITY MAP</div>
+  <div id="mapScreen" aria-hidden="true">
+    <div class="mapScreenHeader"><b>VICEWAVE CITY</b><span>PRESS 8 OR TAP MAP TO CLOSE</span></div>
+    <canvas id="fullMap" width="900" height="900"></canvas>
+  </div>
+  <button id="mapToggle" type="button" aria-label="Toggle full-screen map">MAP</button>
+  <div id="speedometer"><span id="speed">0</span><small>MPH</small></div>
+  <div id="crosshair"></div>
+  <div id="actionPrompt"></div>
+  <div id="damageFlash" aria-hidden="true"></div>
+
+  <div id="gunShopPanel" aria-hidden="true">
+    <section class="gunShopCard" role="dialog" aria-modal="true" aria-labelledby="gunShopTitle">
+      <div class="gunShopHeader">
+        <div>
+          <div class="eyebrow">HARBOR ARMS</div>
+          <h2 id="gunShopTitle">Cameroon’s Gun Shop</h2>
+        </div>
+        <button id="closeGunShop" type="button" aria-label="Close gun shop">CLOSE</button>
+      </div>
+      <p class="gunShopHint">Choose a weapon to buy or equip. Press E or Escape to close.</p>
+      <div id="gunList"></div>
+      <div class="gunShopCash">CASH <b id="gunShopCash">$2,450</b></div>
+    </section>
+  </div>
+  <div id="inventoryPanel" aria-hidden="true">
+    <section class="inventoryCard" role="dialog" aria-modal="true" aria-labelledby="inventoryTitle">
+      <div class="gunShopHeader">
+        <div>
+          <div class="eyebrow">LOADOUT</div>
+          <h2 id="inventoryTitle">Weapon Inventory</h2>
+        </div>
+        <button id="closeInventory" type="button" aria-label="Close weapon inventory">CLOSE</button>
+      </div>
+      <p class="gunShopHint">Select a weapon to equip. Press 1 or Escape to close.</p>
+      <div id="inventoryList"></div>
+    </section>
+  </div>
+
+  <div id="controls">
+    <b>W</b> FORWARD &nbsp; <b>A</b> LEFT &nbsp; <b>S</b> BACK &nbsp; <b>D</b> RIGHT &nbsp; <b>MOUSE</b> LOOK &nbsp; <b>RIGHT CLICK</b> AIM &nbsp; <b>\</b> PUNCH/SHOOT &nbsp; <b>8</b> MAP &nbsp; <b>1</b> INVENTORY &nbsp; <b>E</b> DOORS/LOOT/SHOP/VEHICLE &nbsp; <b>R</b> RELOAD
+  </div>
+  <div id="touchControls" aria-label="Touch controls">
+    <div class="touchPad">
+      <button data-key="w" aria-label="Move forward">▲</button>
+      <button data-key="a" aria-label="Move left">◀</button>
+      <button data-key="s" aria-label="Move backward">▼</button>
+      <button data-key="d" aria-label="Move right">▶</button>
+    </div>
+    <div class="touchActions">
+      <button data-action="attack">HIT</button>
+      <button data-action="interact">OPEN</button>
+      <button data-action="vehicle" aria-label="Open store door or enter or exit vehicle">E</button>
+      <button data-action="map">MAP</button>
+      <button data-action="inventory">BAG</button>
+      <button data-action="aim">AIM</button>
+    </div>
+  </div>
+
+  <div id="start">
+    <div class="title"><span>VICE</span>WAVE <b>'26</b></div>
+    <p>A 3D neon city adventure</p>
+    <button id="play">START GAME</button>
+  </div>
+
+  <div id="toast"></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
