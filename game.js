@@ -12,7 +12,7 @@ document.addEventListener('keydown', e => {
   document.body.classList.remove('touch-active');
 }, { passive: false });
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.35));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -115,7 +115,7 @@ scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffc29b, 2.7);
 sun.position.set(190, 82, -105);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(1024, 1024);
 sun.shadow.camera.left = -120;
 sun.shadow.camera.right = 120;
 sun.shadow.camera.top = 120;
@@ -5827,8 +5827,10 @@ function drawMini() {
   drawCityMap(mctx, mini.width, mini.height);
 }
 
+let mapRefreshTimer = 0;
 function animate() {
   const dt = Math.min(clock.getDelta(), 0.033);
+  mapRefreshTimer += dt;
   update(dt);
   updateActionPrompt();
   updateCamera(dt);
@@ -5849,8 +5851,11 @@ function animate() {
   ocean.rotation.z = Math.sin(clock.elapsedTime * 0.2) * 0.001;
   river.position.y = -0.018 + Math.sin(clock.elapsedTime * 0.52 + 1.2) * 0.025;
   river.rotation.z = Math.sin(clock.elapsedTime * 0.16) * 0.0007;
-  drawMini();
-  if (mapOpen) drawCityMap(fullMapContext, fullMapCanvas.width, fullMapCanvas.height, true);
+  if (mapRefreshTimer >= 0.1) {
+    mapRefreshTimer = 0;
+    drawMini();
+    if (mapOpen) drawCityMap(fullMapContext, fullMapCanvas.width, fullMapCanvas.height, true);
+  }
   renderer.render(scene, camera);
   requestAnimationFrame(animate);
 }
